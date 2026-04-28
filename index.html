@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Виж и познай – за деца</title>
+  <meta name="description" content="Забавна игра със снимки за деца. Дръж телефона към челото, приятелите подсказват – наклони и познай!" />
+  <meta property="og:title" content="Виж и познай – за деца" />
+  <meta property="og:description" content="Игра със снимки за деца – на български и английски. Без реклами." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #FAF7F2;
+      --bg2: #E8F4FC;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --blue: #0EA5E9;
+      --blue-dark: #0284C7;
+      --green: #22C55E;
+      --coral: #FB923C;
+      --radius: 20px;
+      --shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      background: linear-gradient(165deg, var(--bg) 0%, var(--bg2) 55%, #FFF5EB 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--blue-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 22px;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(14, 165, 233, 0.12);
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .logo span { color: var(--blue-dark); }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .nav-links a {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--blue-dark); text-decoration: none; }
+
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 22px 64px; }
+
+    .hero {
+      text-align: center;
+      padding: 36px 0 48px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(1.85rem, 5vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 28px;
+      font-weight: 600;
+    }
+    .icon-circle {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 28px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 4px solid #fff;
+    }
+    .icon-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 14px 24px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none !important;
+      transition: transform 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 28px rgba(14, 165, 233, 0.45); text-decoration: none; }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid rgba(14, 165, 233, 0.25);
+      box-shadow: var(--shadow);
+    }
+    .btn-secondary:hover { border-color: var(--blue); text-decoration: none; }
+    .btn-note {
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    section { padding: 44px 0; }
+    section:nth-child(even) .card {
+      background: rgba(255, 255, 255, 0.75);
+    }
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .section-intro {
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 24px;
+      max-width: 640px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .steps { grid-template-columns: repeat(3, 1fr); }
+    }
+    .step {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(14, 165, 233, 0.1);
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green), #16A34A);
+      color: #fff;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+    .step h3 { font-size: 1.02rem; font-weight: 800; margin-bottom: 8px; }
+    .step p { font-size: 0.92rem; color: var(--muted); font-weight: 600; }
+
+    .features {
+      display: grid;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .features { grid-template-columns: 1fr 1fr; }
+    }
+    .feat {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(250, 154, 75, 0.15);
+    }
+    .feat strong { display: block; font-size: 1rem; margin-bottom: 6px; font-weight: 800; }
+    .feat p { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+
+    .stores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .store {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--text);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+    .store span { font-size: 0.65rem; opacity: 0.85; display: block; font-weight: 700; }
+    .store .big { font-size: 1.05rem; }
+
+    .privacy {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(100, 116, 139, 0.12);
+      margin-top: 20px;
+    }
+    .privacy h2 { font-size: 1.25rem; margin-bottom: 8px; }
+    .privacy .date { font-size: 0.82rem; color: var(--muted); margin-bottom: 20px; display: block; font-weight: 600; }
+    .privacy h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin: 22px 0 8px;
+    }
+    .privacy p, .privacy li { font-size: 0.88rem; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+    .privacy ul { padding-left: 20px; margin-bottom: 10px; }
+
+    footer {
+      text-align: center;
+      padding: 32px 22px 40px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Виж и <span>познай</span> – за деца</div>
+  <div class="nav-links">
+    <a href="#how">Как се играе</a>
+    <a href="#features">Възможности</a>
+    <a href="#download">Изтегли</a>
+    <a href="#privacy">Поверителност</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="badge">ИГРА СЪС СНИМКИ · BG &amp; EN</div>
+    <div class="icon-circle">
+      <img src="icon.png" width="120" height="120" alt="Икона: Виж и познай – за деца" />
+    </div>
+    <h1>Виж и познай – за деца</h1>
+    <p class="hero-lead">
+      Забавна игра със снимки: един играч държи телефона към челото и вижда картинката,
+      а приятелите подсказват. Наклони телефона – позна или пропусни!
+    </p>
+    <div class="btns">
+      <!-- Сложи реалните връзки, когато приложението е в магазините -->
+      <a class="btn btn-primary" href="#" id="link-ios" aria-label="App Store"> App Store </a>
+      <a class="btn btn-secondary" href="#how">Как се играе</a>
+    </div>
+    <p class="btn-note">Подмени линка към App Store в кода (търси <code style="background:#e2e8f0;padding:2px 6px;border-radius:6px;">link-ios</code>).</p>
+  </header>
+
+  <section id="how">
+    <h2>Как се играе?</h2>
+    <p class="section-intro">Три прости стъпки – подходящо за деца и семейни игри вкъщи.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Натисни „Играй“</h3>
+        <p>Започва поредица от снимки. На екрана се показва подсказка на избрания от настройките език.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Към челото</h3>
+        <p>Дръж телефона с екрана към приятелите. Те виждат снимката и казват какво е, без да ползват точната дума.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Наклон</h3>
+        <p>Наклони надолу – <strong style="color:var(--green);">познах</strong>. Наклони нагоре – <strong style="color:#DC2626;">пропусни</strong>. Има и бутони за ръчно отбелязване.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Възможности</h2>
+    <p class="section-intro">Създадено за спокойна, детска игра без излишни разсейвания.</p>
+    <div class="features">
+      <div class="feat">
+        <strong>Български и английски</strong>
+        <p>Езикът на надписите и подсказките се избира от настройките – не се показват и двата едновременно.</p>
+      </div>
+      <div class="feat">
+        <strong>Без реклами</strong>
+        <p>Играта е фокусирана върху снимките и забавлението с приятели или семейството.</p>
+      </div>
+      <div class="feat">
+        <strong>Таймер и наклон</strong>
+        <p>Настройва се времето на рунда; наклонът може да се наглася по чувствителност.</p>
+      </div>
+      <div class="feat">
+        <strong>Светла и тъмна тема</strong>
+        <p>Удобно за различна осветеност – избор от настройките на приложението.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Изтегли</h2>
+    <p class="section-intro">Качи приложението в магазина и сложи официалните линкове тук.</p>
+    <div class="stores">
+      <a class="store" href="#" id="link-ios-2" style="text-decoration:none;color:#fff;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <div><span>Изтегли от</span><span class="big">App Store</span></div>
+      </a>
+    </div>
+    <p class="btn-note" style="margin-top:18px;">За Android: при публикуване в Google Play добави втори бутон със същия стил и линк към listing-а.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Политика за поверителност</h2>
+    <p class="section-intro">Кратко обобщение за родители и потребители.</p>
+    <div class="privacy">
+      <h2>Виж и познай – за деца</h2>
+      <span class="date">Последна актуализация: април 2026 г.</span>
+      <p>Приложението <strong>„Виж и познай – за деца”</strong> не изисква акаунт и не събира лични данни за регистрация.</p>
+      <h3>Локални данни</h3>
+      <p>Настройки (език, таймер, тема, звук и др.) се пазят само на устройството. При деинсталиране се изтриват.</p>
+      <h3>Реклами и анализи</h3>
+      <p>В тази версия на приложението не са вградени рекламни мрежи. Ако в бъдеще се добавят услуги на трети страни, политиката ще бъде актуализирана.</p>
+      <h3>Контакт</h3>
+      <p>Въпроси относно поверителност: <a href="mailto:kapps.interactive@gmail.com">kapps.interactive@gmail.com</a></p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p><strong>Виж и познай – за деца</strong> · <a href="#privacy">Поверителност</a> · <a href="mailto:kapps.interactive@gmail.com">Контакт</a></p>
+  <p style="margin-top:10px;">За качване на хостинг: качете в една папка файловете <strong>index.html</strong> и <strong>icon.png</strong> (същата икона като в приложението).</p>
+</footer>
+
+<script>
+  /* Сложи тук публичния App Store URL, когато го имаш – или използвай data-атрибут в HTML. */
+  (function () {
+    var storeUrl = ''; // пример: 'https://apps.apple.com/app/...'
+    if (storeUrl) {
+      var a = document.getElementById('link-ios');
+      var b = document.getElementById('link-ios-2');
+      if (a) { a.href = storeUrl; }
+      if (b) { b.href = storeUrl; }
+    }
+  })();
+</script>
+
+</body>
+</html>
